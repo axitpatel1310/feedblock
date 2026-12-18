@@ -123,7 +123,7 @@ class BlockerService : AccessibilityService() {
         if (now - lastActionAt < 900) return
         lastActionAt = now
         action()
-        prefs.blockCount = prefs.blockCount + 1
+        prefs.recordBlock()
         toast(message)
         // Check again shortly, in case the first action didn't fully land.
         handler.postDelayed({ scheduleCheck() }, 1000)
@@ -172,6 +172,7 @@ class BlockerService : AccessibilityService() {
             val view = buildOverlayView()
             manager.addView(view, lp)
             overlay = view
+            prefs.recordBlock()
         }
         overlayRect.set(rect)
     }
@@ -192,17 +193,22 @@ class BlockerService : AccessibilityService() {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.rgb(18, 18, 20))
+            setBackgroundColor(Color.rgb(15, 17, 36))
             isClickable = true // swallow taps and swipes so the grid can't be used
+            addView(android.widget.ImageView(context).apply {
+                setImageResource(R.drawable.ic_logo)
+                val px = (64 * resources.displayMetrics.density).toInt()
+                layoutParams = LinearLayout.LayoutParams(px, px).apply { bottomMargin = px / 3 }
+            })
             addView(TextView(context).apply {
                 text = "Explore feed hidden"
-                setTextColor(Color.WHITE)
+                setTextColor(Color.rgb(233, 236, 255))
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, sp(20f))
                 gravity = Gravity.CENTER
             })
             addView(TextView(context).apply {
                 text = "Tap the search bar above to look someone up."
-                setTextColor(Color.rgb(170, 170, 175))
+                setTextColor(Color.rgb(163, 168, 207))
                 setTextSize(TypedValue.COMPLEX_UNIT_PX, sp(14f))
                 gravity = Gravity.CENTER
                 setPadding(40, 24, 40, 0)

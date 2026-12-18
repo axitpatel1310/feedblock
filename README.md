@@ -1,64 +1,92 @@
-# FeedBlock
+<p align="center">
+  <img src="docs/logo.png" width="120" alt="FeedBlock logo">
+</p>
 
-An Android app that blocks **Instagram Reels** and the **Explore feed** (the grid on the Search tab). Your home feed, Stories, DMs, profiles and search all keep working.
+<h1 align="center">FeedBlock</h1>
+
+<p align="center">
+  <b>Instagram without the endless scroll.</b><br>
+  A free, open-source Android app that blocks Instagram Reels and the Explore feed,<br>
+  and leaves everything else in Instagram working.
+</p>
+
+<p align="center">
+  <a href="https://github.com/axitpatel1310/feedblock/releases/latest/download/FeedBlock.apk"><b>⬇ Download the latest APK</b></a>
+</p>
+
+---
+
+## What it does
+
+| You open… | FeedBlock |
+|---|---|
+| The **Reels** tab | Sends you back to your home feed |
+| A **reel** anywhere (feed, DMs, profiles) | Closes it |
+| The **Search** tab | Hides the Explore grid. The search bar still works, so you can find people |
+| *(optional)* The whole Search tab | Sends you back to your home feed |
+
+Your feed, Stories, DMs, posting and profiles all keep working.
+
+## Private by design
+
+- **No internet permission.** The app can't send anything anywhere.
+- **No ads, no account, no tracking, no analytics.**
+- It looks only at the *names* of Instagram's on-screen parts (like the Reels tab), never at your messages.
+- Open source under the MIT license, so anyone can check the code.
+
+## Install
+
+1. Download **[FeedBlock.apk](https://github.com/axitpatel1310/feedblock/releases/latest/download/FeedBlock.apk)** on your Android phone (Android 8 or newer) and open it. Allow "Install unknown apps" if asked.
+2. Open FeedBlock, read how it works, then tap **Turn on FeedBlock**.
+3. In Accessibility settings, open **FeedBlock** and switch it on.
+4. **Android 13+:** if the switch is greyed out, go to *App info → ⋮ → Allow restricted settings*, then try again. Android does this for every app installed outside the Play Store.
+5. On Samsung, Xiaomi or OnePlus phones, set FeedBlock's battery usage to **Unrestricted** so the system doesn't stop it.
+
+## When an Instagram update breaks blocking
+
+Instagram sometimes renames its internal screen parts. Here's how to fix that:
+
+1. In FeedBlock tap **Capture**. Instagram opens.
+2. Go to the screen that wasn't blocked, then switch back to FeedBlock.
+3. Tap **Share** and paste the text into a [new issue](https://github.com/axitpatel1310/feedblock/issues/new?template=not-blocking.md).
+
+The new names go into [`Ig.kt`](app/src/main/java/com/axit/feedblock/Ig.kt) and a new release follows.
 
 ## How it works
 
-FeedBlock is an Accessibility Service. It reads Instagram's screen layout (view IDs only, not your messages) and:
+FeedBlock is an Android [Accessibility Service](https://developer.android.com/guide/topics/ui/accessibility/service). When Instagram is open, it checks which tab is selected and whether the full-screen Reels player is showing:
 
-| You open… | FeedBlock does |
-|---|---|
-| The Reels tab | Taps the Home tab for you |
-| A reel anywhere (feed, DMs, profile) | Presses Back |
-| The Search tab, Explore grid | Covers the grid with a dark panel. The search bar above stays usable |
-| The Search tab with "Block the whole Search tab" on | Taps the Home tab |
-
-It runs only on your phone, needs no internet permission and sends nothing anywhere.
-
-## Get the APK (no Android Studio needed)
-
-GitHub builds it for free in the cloud:
-
-1. Create a new **private** repo on GitHub, e.g. `feedblock`.
-2. Upload this whole folder, keeping the hidden `.github` folder. Either drag-and-drop it on the repo's web page, or:
-   ```bash
-   cd FeedBlock
-   git init && git add . && git commit -m "FeedBlock"
-   git branch -M main
-   git remote add origin https://github.com/<you>/feedblock.git
-   git push -u origin main
-   ```
-3. Open the repo's **Actions** tab and wait about 3–5 minutes for "Build APK" to turn green.
-4. Open the repo's **Releases** page on your phone and download `FeedBlock.apk`.
-
-Every later push to `main` builds a new APK. These builds use GitHub's default debug key, which can change between builds. If Android refuses to install an update, uninstall FeedBlock first and then turn it on again in Accessibility.
-
-## Install & turn on
-
-1. Open `FeedBlock.apk` and allow "Install unknown apps" for your browser/Files app when Android asks.
-2. Open FeedBlock and tap **Open Accessibility settings**, then **FeedBlock**, and turn it **On**.
-3. **Android 13+:** if the switch is greyed out ("Restricted setting"), go back to FeedBlock, tap **Open FeedBlock app info**, then ⋮ (top right) → **Allow restricted settings**, and repeat step 2. Android does this for every app not installed from the Play Store.
-4. On Samsung/Xiaomi/OnePlus phones, set FeedBlock's battery usage to **Unrestricted** so the system doesn't kill it.
-
-## When Instagram updates and blocking stops
-
-Instagram sometimes renames its internal view IDs.
-
-1. In FeedBlock, tap **Capture Instagram screen**. Instagram opens.
-2. Go to the screen that isn't being blocked (Reels or Search), wait a second and come back to FeedBlock.
-3. Tap **Share capture** and send the text to Claude (or read it yourself).
-4. Add the new ID to the right list in `app/src/main/java/com/axit/feedblock/Ig.kt`, push, and install the new APK.
-
-The capture lists view types, IDs and button labels. It leaves out the text on screen.
-
-## Files
+- **Reels:** taps the Home tab, or presses Back for a reel opened elsewhere.
+- **Explore:** draws a panel over the grid, between the search bar and the bottom tabs. The panel goes away while you're typing a search or looking at results.
 
 ```
 app/src/main/java/com/axit/feedblock/
-  Ig.kt              – Instagram view IDs + screen detection  ← edit this after IG updates
-  BlockerService.kt  – the accessibility service (back/home actions, Explore overlay)
-  MainActivity.kt    – settings screen
-  Prefs.kt           – saved settings
-.github/workflows/build-apk.yml – cloud build
-
+  Ig.kt              Instagram screen detection (view IDs)  ← update after Instagram changes
+  BlockerService.kt  the accessibility service: back/home actions, Explore overlay
+  Screens.kt         onboarding + home screen (Jetpack Compose)
+  Components.kt      UI building blocks
+  Theme.kt           colours
+  Prefs.kt           settings and stats
 ```
+
+## Build it yourself
+
+You don't need Android Studio. Fork the repo, and GitHub Actions builds an APK on every push (see the **Actions** tab, artifact `FeedBlock-apk`).
+
+Locally, with JDK 17 and the Android SDK:
+
+```bash
+gradle assembleRelease
+```
+
+Releases are created by pushing a tag like `v1.0.1`.
+
+## Contributing
+
+Issues and pull requests are welcome, especially new Instagram view IDs after an update.
+
+## License
+
+[MIT](LICENSE) © 2026 Axit Patel
+
+FeedBlock is not affiliated with, endorsed by or sponsored by Instagram or Meta.
