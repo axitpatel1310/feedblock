@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FeedBlock</string>
+    <string name="a11y_description">FeedBlock reads the layout of the Instagram app to spot the Reels and Explore screens, then sends you back to your home feed or hides the Explore grid. It works only on your phone and sends nothing anywhere.</string>
+</resources>
