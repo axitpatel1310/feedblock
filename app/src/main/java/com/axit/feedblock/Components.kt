@@ -188,6 +188,23 @@ fun StatTile(label: String, value: Int, modifier: Modifier = Modifier, highlight
 /** Seven bars, oldest on the left, today (coral) on the right. */
 @Composable
 fun WeekChart(values: List<Int>, labels: List<String>) {
+    if (values.all { it == 0 }) {
+        Column(
+            modifier = Modifier.fillMaxWidth().height(132.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text("Nothing blocked yet", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "Each Reel FeedBlock closes will show up here.",
+                style = MaterialTheme.typography.bodySmall,
+                color = FbColors.TextMuted,
+                textAlign = TextAlign.Center,
+            )
+        }
+        return
+    }
     val max = (values.maxOrNull() ?: 0).coerceAtLeast(1)
     Row(
         modifier = Modifier.fillMaxWidth().height(132.dp),

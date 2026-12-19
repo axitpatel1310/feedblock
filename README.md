@@ -14,6 +14,14 @@
   <a href="https://github.com/axitpatel1310/feedblock/releases/latest/download/FeedBlock.apk"><b>⬇ Download the latest APK</b></a>
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/welcome.png" width="230" alt="Welcome screen">
+  &nbsp;
+  <img src="docs/screenshots/home.png" width="230" alt="Home screen with stats">
+  &nbsp;
+  <img src="docs/screenshots/privacy.png" width="230" alt="How FeedBlock works">
+</p>
+
 ---
 
 ## What it does
