@@ -11,6 +11,7 @@ object FbColors {
     val Surface = Color(0xFF181B34)
     val SurfaceHigh = Color(0xFF22264A)
     val Coral = Color(0xFFFF6B4A)
+    val CoralSoft = Color(0xFF3A2230)
     val Periwinkle = Color(0xFF8D94E6)
     val Text = Color(0xFFE9ECFF)
     val TextMuted = Color(0xFFA3A8CF)

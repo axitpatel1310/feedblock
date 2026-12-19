@@ -91,17 +91,17 @@ class BlockerService : AccessibilityService() {
         when {
             prefs.blockReels && s.reelsTabSelected -> {
                 hideOverlay()
-                act("Reels blocked") { goHome(s.feedTab) }
+                act("Reels blocked", BlockKind.REELS) { goHome(s.feedTab) }
             }
 
             prefs.blockReels && s.reelsViewerOpen -> {
                 hideOverlay()
-                act("Reels blocked") { performGlobalAction(GLOBAL_ACTION_BACK) }
+                act("Reels blocked", BlockKind.REELS) { performGlobalAction(GLOBAL_ACTION_BACK) }
             }
 
             prefs.blockExplore && s.searchTabSelected && prefs.blockWholeSearchTab -> {
                 hideOverlay()
-                act("Search tab blocked") { goHome(s.feedTab) }
+                act("Search tab blocked", BlockKind.EXPLORE) { goHome(s.feedTab) }
             }
 
             prefs.blockExplore && s.searchTabSelected && s.searchField != null && !s.isSearching -> {
@@ -118,12 +118,12 @@ class BlockerService : AccessibilityService() {
     }
 
     /** Run a blocking action, at most once per 900 ms so we never fight Instagram in a loop. */
-    private fun act(message: String, action: () -> Unit) {
+    private fun act(message: String, kind: BlockKind, action: () -> Unit) {
         val now = SystemClock.uptimeMillis()
         if (now - lastActionAt < 900) return
         lastActionAt = now
         action()
-        prefs.recordBlock()
+        prefs.recordBlock(kind)
         toast(message)
         // Check again shortly, in case the first action didn't fully land.
         handler.postDelayed({ scheduleCheck() }, 1000)
@@ -172,7 +172,7 @@ class BlockerService : AccessibilityService() {
             val view = buildOverlayView()
             manager.addView(view, lp)
             overlay = view
-            prefs.recordBlock()
+            prefs.recordBlock(BlockKind.EXPLORE)
         }
         overlayRect.set(rect)
     }
